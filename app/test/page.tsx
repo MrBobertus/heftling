@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { createClient } from "@/utils/supabase/server";
 import { connection } from "next/server";
+import { LogoutButton } from "@/components/logoutButton";
 
 async function BereichListe() {
   await connection();
@@ -15,8 +16,11 @@ async function BereichListe() {
 // Die Seite selbst lädt nichts, sie zeigt erst den Platzhalter
 export default function Page() {
   return (
-    <Suspense fallback={<p>Lädt…</p>}>
-      <BereichListe />
-    </Suspense>
+   <main>
+      <LogoutButton />
+      <Suspense fallback={<p>Lädt…</p>}>
+        <BereichListe />
+      </Suspense>
+    </main>
   );
 }
