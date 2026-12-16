@@ -1,25 +1,37 @@
 import { Suspense } from "react";
 import { cookies } from "next/headers";
-import { createClient } from "@/utils/supabase/server";
 import { connection } from "next/server";
+import { createClient } from "@/utils/supabase/server";
 import { LogoutButton } from "@/components/logoutButton";
+import { BereichRepository } from "@/lib/repositories/BereichRepository";
+import { ProfilRepository } from "@/lib/repositories/ProfilRepository";
+import { NachweisRepository } from "@/lib/repositories/NachweisRepository";
+import { EintragRepository } from "@/lib/repositories/EintragRepository";
 
-async function BereichListe() {
+async function Datentest() {
   await connection();
-  const cookieStore = await cookies();
-  const supabase = createClient(cookieStore);
-  const { data, error } = await supabase.from("bereich").select();
+  const supabase = createClient(await cookies());
 
-  return <pre>{JSON.stringify({ data, error }, null, 2)}</pre>;
+  try {
+    const bereiche = await new BereichRepository(supabase).alleLaden();
+    const profil = await new ProfilRepository(supabase).laden();
+    const nachweise = await new NachweisRepository(supabase).alleLaden();
+    const eintraege = nachweise.length > 0
+      ? await new EintragRepository(supabase).fuerNachweisLaden(nachweise[0].id)
+      : [];
+
+    return <pre>{JSON.stringify({ bereiche, profil, nachweise, eintraege }, null, 2)}</pre>;
+  } catch (e) {
+    return <p>Fehler: {(e as Error).message}</p>;
+  }
 }
 
-// Die Seite selbst lädt nichts, sie zeigt erst den Platzhalter
 export default function Page() {
   return (
-   <main>
+    <main>
       <LogoutButton />
       <Suspense fallback={<p>Lädt…</p>}>
-        <BereichListe />
+        <Datentest />
       </Suspense>
     </main>
   );

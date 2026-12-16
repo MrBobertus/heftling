@@ -14,12 +14,9 @@ export default function EinrichtungPage() {
     setFehler(null);
     setSpeichert(true);
 
-    // Alle Eingaben des Formulars auf einmal auslesen
     const formular = new FormData(e.currentTarget);
-
     const supabase = createClient();
 
-    // Login checken, müssen userid mappen auf profil tabelle 
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) {
       setFehler("Du bist nicht eingeloggt.");
@@ -36,7 +33,6 @@ export default function EinrichtungPage() {
       ausbildungsbeginn: formular.get("ausbildungsbeginn"),
       ausbildungsende: formular.get("ausbildungsende") || null,
       berichtsart: formular.get("berichtsart"),
-      zeiten_erfassen: formular.get("zeiten_erfassen") === "on",
     });
 
     if (error) {
@@ -91,11 +87,6 @@ export default function EinrichtungPage() {
             <option value="woche">Wochenbericht</option>
             <option value="tag">Tagesbericht</option>
           </select>
-        </div>
-
-        <div>
-          <input id="zeiten_erfassen" name="zeiten_erfassen" type="checkbox" />
-          <label htmlFor="zeiten_erfassen">Uhrzeiten (von/bis) bei Tätigkeiten erfassen</label>
         </div>
 
         <button type="submit" disabled={speichert}>
