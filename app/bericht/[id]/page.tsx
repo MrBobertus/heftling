@@ -75,6 +75,19 @@ async function Bericht({ params }: { params: Promise<{ id: string }> }) {
           </div>
         </dl>
         <StatusUmschalter id={nachweis.id} status={nachweis.status} />
+        <a
+          href={`/api/nachweis/${nachweis.id}/pdf`}
+          target="_blank"
+          rel="noopener"
+          className="rounded-xl border border-primary px-4 py-2.5 text-center font-semibold text-primary hover:bg-primary/10"
+        >
+          Als PDF exportieren
+        </a>
+        {nachweis.exportiert_am && (
+          <p className="text-xs text-muted">
+            Zuletzt exportiert am {datumAnzeigen(nachweis.exportiert_am)}. Nach Änderungen bitte neu ausdrucken.
+          </p>
+        )}
       </section>
 
       {bereiche.map((bereich) => {
