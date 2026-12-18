@@ -12,48 +12,54 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --background: #27221e;
   --primary-color: #e07a2f;
-  --secondary-color: #fff;
+  --secondary-color: #5a4636;
   --highlight: #ff842c;
-  --primary-font-color: #fff;
-  --secondary-font-color: #fff;
+  --primary-font-color: #f5ece4;
+  --secondary-font-color: #c9b8aa;
 }
 
 [data-theme="cat"] {
-  --background: #ffdec6;
-  --primary-color: #e07a2f;
-  --secondary-color: #fff;
-  --highlight: #ff842c;
-  --primary-font-color: #fff;
-  --secondary-font-color: #fff;
+  --background: #efe9e4;
+  --primary-color: #8a6d5a;
+  --secondary-color: #cbb8a9;
+  --highlight: #d9824b;
+  --primary-font-color: #2b2521;
+  --secondary-font-color: #6e625a;
 }
 
 [data-theme="nature"] {
-  --background: #ffdec6;
-  --primary-color: #e07a2f;
-  --secondary-color: #fff;
-  --highlight: #ff842c;
-  --primary-font-color: #fff;
-  --secondary-font-color: #fff;
+  --background: #e7f1df;
+  --primary-color: #4f7d3a;
+  --secondary-color: #a9c79a;
+  --highlight: #6ea04f;
+  --primary-font-color: #1f2a1a;
+  --secondary-font-color: #56654d;
 }
 
 [data-theme="water"] {
-  --background: #ffdec6;
-  --primary-color: #e07a2f;
-  --secondary-color: #fff;
-  --highlight: #ff842c;
-  --primary-font-color: #fff;
-  --secondary-font-color: #fff;
+  --background: #dff0f7;
+  --primary-color: #2a7ab0;
+  --secondary-color: #94c6e0;
+  --highlight: #3a9bd9;
+  --primary-font-color: #14283a;
+  --secondary-font-color: #4b6474;
 }
 
 [data-theme="kittycat"] {
-  --background: #ffdec6;
-  --primary-color: #e07a2f;
-  --secondary-color: #fff;
-  --highlight: #ff842c;
-  --primary-font-color: #fff;
-  --secondary-font-color: #fff;
+  --background: #ffe4ef;
+  --primary-color: #d6528a;
+  --secondary-color: #f2a7c6;
+  --highlight: #ff6fa8;
+  --primary-font-color: #3a1f2b;
+  --secondary-font-color: #7a5566;
+}
+
+/* Größere Schrift aus den Einstellungen */
+[data-schrift="gross"] {
+  font-size: 112.5%;
 }
 
 @theme inline {
