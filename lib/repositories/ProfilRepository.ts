@@ -42,4 +42,12 @@ export class ProfilRepository {
 
     if (error) throw new Error(error.message);
   }
+
+  // eigenes konto komplett löschen (profil, nachweise, einträge und login)
+  // braucht die funktion aus supabase/migrations/..._konto_loeschen.sql
+  async kontoLoeschen(): Promise<void> {
+    const { error } = await this.supabase.rpc("konto_loeschen");
+
+    if (error) throw new Error(error.message);
+  }
 }
