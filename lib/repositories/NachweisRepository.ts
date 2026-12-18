@@ -57,4 +57,14 @@ export class NachweisRepository {
 
     if (error) throw new Error(error.message);
   }
+
+  // merken, wann der Nachweis zuletzt als PDF exportiert wurde
+  async alsExportiertMarkieren(id: number): Promise<void> {
+    const { error } = await this.supabase
+      .from("nachweis")
+      .update({ exportiert_am: new Date().toISOString() })
+      .eq("id", id);
+
+    if (error) throw new Error(error.message);
+  }
 }
