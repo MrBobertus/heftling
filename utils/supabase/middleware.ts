@@ -5,7 +5,7 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
 // Alle Seiten die keine AUthentifizierung brauchen
-const OEFFENTLICHE_SEITEN = ["/login", "/registrieren"];
+const OEFFENTLICHE_SEITEN = ["/login", "/registrieren", "/passwort-vergessen", "/passwort-neu"];
 
 export const createClient = async (request: NextRequest) => {
   let supabaseResponse = NextResponse.next({

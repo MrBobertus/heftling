@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
 
 export default function LoginPage() {
@@ -61,6 +62,10 @@ export default function LoginPage() {
       </form>
 
       {fehler && <p>{fehler}</p>}
+
+      <p>
+        <Link href="/passwort-vergessen">Passwort vergessen?</Link>
+      </p>
     </main>
   );
 }
