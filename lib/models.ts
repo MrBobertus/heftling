@@ -51,3 +51,30 @@ export interface NeuerEintrag {
 }
 
 export type EintragAenderung = Partial<Omit<NeuerEintrag, "nachweis_id">>;
+
+export interface Notenuebersicht {
+  id: number;
+  profil_id: string;
+  titel: string;
+  schuljahr: string | null;
+  erstellt_am: string;
+}
+
+export interface Note {
+  id: number;
+  notenuebersicht_id: number;
+  fach: string;
+  note: number;
+  bezeichnung: string | null;
+  datum: string | null;
+}
+
+export interface NeueNote {
+  notenuebersicht_id: number;
+  fach: string;
+  note: number;
+  bezeichnung?: string | null;
+  datum?: string | null;
+}
+
+export type NoteAenderung = Partial<Omit<NeueNote, "notenuebersicht_id">>;
